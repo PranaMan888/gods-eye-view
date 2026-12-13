@@ -1,0 +1,21 @@
+{
+  // Codespace voor God's Eye View: installeert alles en start de app vanzelf.
+  "name": "God's Eye View",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+
+  // Eenmalig bij het aanmaken van de codespace.
+  "postCreateCommand": "npm ci",
+
+  // Elke keer dat je de codespace opent: start de app.
+  // GEV_ALLOWED_HOSTS laat de app het doorgestuurde Codespaces-adres toe.
+  "postAttachCommand": "GEV_ALLOWED_HOSTS=\"$CODESPACE_NAME-4173.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN\" npm run dev",
+
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {
+      "label": "God's Eye View",
+      // Opent de app vanzelf in een nieuw tabblad. De poort blijft privé.
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
